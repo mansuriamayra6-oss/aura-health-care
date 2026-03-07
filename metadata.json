@@ -1,5 +1,8 @@
 {
-  "name": "Copy of Aura Health Hub",
+  "name": "Prime Care",
   "description": "A comprehensive health management application to track fitness, nutrition, mental well-being, and preventive care. Leverage AI-powered suggestions to help you lead a healthier, more balanced life.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
 }

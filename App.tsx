@@ -1,14 +1,28 @@
-
 import React, { useState } from 'react';
 import Sidebar from './components/Sidebar';
 import Dashboard from './components/Dashboard';
 import FitnessTracker from './components/FitnessTracker';
 import MentalHealthJournal from './components/MentalHealthJournal';
 import PreventiveCare from './components/PreventiveCare';
+import Telemedicine from './components/Telemedicine';
+import WhatsAppAssistant from './components/WhatsAppAssistant';
+import Pharmacy from './components/Pharmacy';
+import Billing from './components/Billing';
+import Insurance from './components/Insurance';
+import Login from './components/Login';
 import { NavItem } from './types';
 
 const App: React.FC = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [activeView, setActiveView] = useState<NavItem>('dashboard');
+
+  const handleLogin = () => {
+    setIsLoggedIn(true);
+  };
+
+  if (!isLoggedIn) {
+    return <Login onLogin={handleLogin} />;
+  }
 
   const renderContent = () => {
     switch (activeView) {
@@ -20,6 +34,16 @@ const App: React.FC = () => {
         return <MentalHealthJournal />;
       case 'preventive-care':
         return <PreventiveCare />;
+      case 'telemedicine':
+        return <Telemedicine />;
+      case 'billing':
+        return <Billing />;
+      case 'insurance':
+        return <Insurance />;
+      case 'whatsapp-assistant':
+        return <WhatsAppAssistant />;
+      case 'pharmacy':
+        return <Pharmacy />;
       default:
         return <Dashboard />;
     }

@@ -1,24 +1,56 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aura Health Hub</title>
+    <title>Prime Care</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes breathe-in {
+        from { transform: scale(1); }
+        to { transform: scale(1.2); }
+      }
+      @keyframes breathe-out {
+        from { transform: scale(1.2); }
+        to { transform: scale(1); }
+      }
+      .breathing-in { animation: breathe-in 4s ease-in-out forwards; }
+      .breathing-out { animation: breathe-out 4s ease-in-out forwards; }
+      
+      /* Custom styles for range input thumb */
+      input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #ffffff;
+        cursor: pointer;
+        margin-top: -6px; /* You need to specify a margin in Chrome, but not in Firefox */
+      }
+
+      input[type=range]::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #ffffff;
+        cursor: pointer;
+        border: none;
+      }
+    </style>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              primary: '#0066ff',
-              'primary-focus': '#0052cc',
-              'primary-content': '#ffffff',
-              secondary: '#34d399',
-              'secondary-focus': '#2ca378',
-              'secondary-content': '#ffffff',
-              accent: '#f97316',
+              primary: '#27F5F5',
+              'primary-focus': '#1ED4D4',
+              'primary-content': '#000000',
+              secondary: '#ffffff',
+              'secondary-focus': '#f2f2f2',
+              'secondary-content': '#27F5F5',
+              accent: '#27F5F5',
               neutral: '#3d4451',
               'base-100': '#ffffff',
               'base-200': '#f2f2f2',
@@ -43,6 +75,7 @@
   }
 }
 </script>
+<link rel="stylesheet" href="/index.css">
 </head>
   <body>
     <div id="root"></div>
